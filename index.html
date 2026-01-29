@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MC生存服务器 - 无主城纯净体验</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mc: {
+                            green: '#55AA55',
+                            dark: '#2C2C2C',
+                            light: '#F5F5F5',
+                            accent: '#FFAA00'
+                        }
+                    },
+                    fontFamily: {
+                        minecraft: ['"Minecraft"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-mc-pattern {
+                background-image: url('https://picsum.photos/id/28/1920/1080');
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+            }
+            .server-card {
+                backdrop-filter: blur(8px);
+                background-color: rgba(0, 0, 0, 0.7);
+            }
+        }
+
+        /* 模拟Minecraft风格字体 */
+        @font-face {
+            font-family: "Minecraft";
+            src: url("https://fonts.cdnfonts.com/css/minecraft-4") format("woff2");
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+</head>
+<body class="bg-mc-pattern text-mc-light font-minecraft">
+    <!-- 顶部横幅 -->
+    <header class="py-16 bg-black/50">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-[clamp(2.5rem,8vw,4rem)] font-bold text-mc-accent mb-4 text-shadow">
+                <<i class="fas fa-cube mr-2"></</i>我的世界生存服务器
+            </h1>
+            <p class="text-[clamp(1rem,3vw,1.2rem)] max-w-2xl mx-auto mb-8">
+                无主城·纯净生存·多版本兼容·AuthMe安全登录
+            </p>
+            <a href="#join" class="bg-mc-green hover:bg-mc-green/80 text-white px-8 py-3 rounded-lg font-bold transition transform hover:scale-105 inline-flex items-center">
+                <<i class="fas fa-play mr-2"></</i>立即加入
+            </a>
+        </div>
+    </header>
+
+    <!-- 核心特色 -->
+    <section class="py-16 bg-mc-dark/90">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-mc-accent">服务器核心特色</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 特色1 -->
+                <div class="bg-black/50 p-6 rounded-lg shadow-lg text-center transition hover:shadow-mc-accent/30">
+                    <div class="text-4xl text-mc-green mb-4">
+                        <<i class="fas fa-seedling"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">纯净生存</h3>
+                    <p>无主城干扰，出生即荒野，还原MC最本真的生存体验，从零开始建设属于你的家园</p>
+                </div>
+                <!-- 特色2 -->
+                <div class="bg-black/50 p-6 rounded-lg shadow-lg text-center transition hover:shadow-mc-accent/30">
+                    <div class="text-4xl text-mc-green mb-4">
+                        <<i class="fas fa-shield-alt"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">安全登录</h3>
+                    <p>AuthMe登录插件保障账号安全，首次登录设置密码，后续验证登录，防止账号被盗</p>
+                </div>
+                <!-- 特色3 -->
+                <div class="bg-black/50 p-6 rounded-lg shadow-lg text-center transition hover:shadow-mc-accent/30">
+                    <div class="text-4xl text-mc-green mb-4">
+                        <<i class="fas fa-desktop"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">多版本兼容</h3>
+                    <p>支持Java版1.8至最新正式版，无需担心版本不兼容，轻松加入服务器</p>
+                </div>
+                <!-- 特色4 -->
+                <div class="bg-black/50 p-6 rounded-lg shadow-lg text-center transition hover:shadow-mc-accent/30">
+                    <div class="text-4xl text-mc-green mb-4">
+                        <<i class="fas fa-users"></</i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">开放互动</h3>
+                    <p>无过多限制，玩家自由组队、交易、共建，打造活跃的生存社区</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 登录教程 -->
+    <section class="py-16 bg-black/60">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-mc-accent">登录教程</h2>
+            <div class="max-w-3xl mx-auto bg-mc-dark/80 p-8 rounded-lg shadow-xl">
+                <div class="space-y-6">
+                    <!-- 步骤1 -->
+                    <div class="flex flex-col md:flex-row items-start gap-4">
+                        <div class="bg-mc-green text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shrink-0">1</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-1">加入服务器</h3>
+                            <p>打开《我的世界》，选择对应版本（Java版/基岩版），添加服务器地址，点击加入</p>
+                        </div>
+                    </div>
+                    <!-- 步骤2 -->
+                    <div class="flex flex-col md:flex-row items-start gap-4">
+                        <div class="bg-mc-green text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shrink-0">2</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-1">设置密码（首次登录）</h3>
+                            <p>进入服务器后，在聊天框输入指令 <code class="bg-black px-2 py-1 rounded text-mc-accent">/register 密码 重复密码</code>，完成注册</p>
+                        </div>
+                    </div>
+                    <!-- 步骤3 -->
+                    <div class="flex flex-col md:flex-row items-start gap-4">
+                        <div class="bg-mc-green text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shrink-0">3</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-1">后续登录验证</h3>
+                            <p>再次加入服务器时，在聊天框输入指令 <code class="bg-black px-2 py-1 rounded text-mc-accent">/login 密码</code>，验证成功即可开始游戏</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务器地址 -->
+    <section id="join" class="py-16 bg-mc-green/10">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-mc-accent">服务器地址</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Java版 -->
+                <div class="server-card p-8 rounded-lg shadow-xl border-2 border-mc-green">
+                    <h3 class="text-2xl font-bold text-center mb-6 flex items-center justify-center">
+                        <<i class="fab fa-java mr-3 text-mc-green"></</i>Java版服务器
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-black/40 p-4 rounded-lg">
+                            <label class="block text-sm text-gray-300 mb-1">服务器地址</label>
+                            <p class="text-xl font-mono">svip1.minekuai.com:20155</p>
+                        </div>
+                        <div class="bg-black/40 p-4 rounded-lg">
+                            <label class="block text-sm text-gray-300 mb-1">支持版本</label>
+                            <p class="text-xl">1.8 - 最新正式版</p>
+                        </div>
+                        <button onclick="copyText('svip1.minekuai.com:20155')" class="w-full bg-mc-green hover:bg-mc-green/80 text-white py-2 rounded-lg font-bold transition">
+                            <<i class="fas fa-copy mr-2"></</i>复制地址
+                        </button>
+                    </div>
+                </div>
+                <!-- 基岩版 -->
+                <div class="server-card p-8 rounded-lg shadow-xl border-2 border-mc-accent">
+                    <h3 class="text-2xl font-bold text-center mb-6 flex items-center justify-center">
+                        <<i class="fas fa-mobile-alt mr-3 text-mc-accent"></</i>基岩版服务器
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-black/40 p-4 rounded-lg">
+                            <label class="block text-sm text-gray-300 mb-1">服务器地址</label>
+                            <p class="text-xl font-mono">svip1.minekuai.com</p>
+                        </div>
+                        <div class="bg-black/40 p-4 rounded-lg">
+                            <label class="block text-sm text-gray-300 mb-1">端口</label>
+                            <p class="text-xl font-mono">20156</p>
+                        </div>
+                        <button onclick="copyText('svip1.minekuai.com:20156')" class="w-full bg-mc-accent hover:bg-mc-accent/80 text-white py-2 rounded-lg font-bold transition">
+                            <<i class="fas fa-copy mr-2"></</i>复制地址+端口
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 注意事项 -->
+    <section class="py-16 bg-mc-dark/90">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-3xl font-bold text-center mb-8 text-mc-accent">注意事项</h2>
+            <div class="bg-black/50 p-6 rounded-lg shadow-lg space-y-4">
+                <div class="flex items-start gap-3">
+                    <<i class="fas fa-exclamation-circle text-mc-accent mt-1"></</i>
+                    <p>请牢记注册时设置的密码，避免泄露给他人，保障账号安全</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <<i class="fas fa-exclamation-circle text-mc-accent mt-1"></</i>
+                    <p>服务器为纯净生存模式，无OP权限售卖，禁止使用作弊模组、外挂等违规工具，违规将封禁账号</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <<i class="fas fa-exclamation-circle text-mc-accent mt-1"></</i>
+                    <p>若遇到登录问题、服务器卡顿等情况，可在游戏内联系管理员或加入官方交流群反馈</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <<i class="fas fa-exclamation-circle text-mc-accent mt-1"></</i>
+                    <p>服务器定期备份数据，但建议玩家重要建筑、物品自行做好备份，避免意外损失</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-black py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400">© 2025 MC生存服务器 - 纯净生存，快乐游戏</p>
+            <p class="text-gray-500 mt-2">本服务器非官方服务器，仅为玩家交流娱乐使用</p>
+        </div>
+    </footer>
+
+    <!-- 核心JavaScript -->
+    <script>
+        // 复制文本功能
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('复制成功！已复制服务器地址到剪贴板');
+            }).catch(err => {
+                alert('复制失败，请手动复制');
+                console.error('复制失败:', err);
+            });
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 50,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('py-8');
+                header.classList.remove('py-16');
+            } else {
+                header.classList.add('py-16');
+                header.classList.remove('py-8');
+            }
+        });
+    </script>
+</body>
+</html>
